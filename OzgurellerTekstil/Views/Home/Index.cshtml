@@ -69,3 +69,24 @@ else
         }
     }
 </style>
+@section Scripts {
+    <script>
+        const liste = document.getElementById('kategoriler');
+        if (liste) {
+            const kutu = document.createElement('input');
+            kutu.type = 'search';
+            kutu.placeholder = 'Kategori ara...';
+            kutu.className = 'form-control mb-3 mx-auto';
+            kutu.style.maxWidth = '400px';
+            liste.before(kutu);
+
+            kutu.addEventListener('input', function () {
+                const aranan = kutu.value.toLocaleLowerCase('tr').trim();
+                liste.querySelectorAll(':scope > .col').forEach(function (kart) {
+                    const ad = (kart.querySelector('.card-title')?.textContent ?? '').toLocaleLowerCase('tr');
+                    kart.classList.toggle('d-none', !ad.includes(aranan));
+                });
+            });
+        }
+    </script>
+}
