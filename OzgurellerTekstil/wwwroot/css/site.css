@@ -30,10 +30,16 @@ html {
 }
 
 body {
-    margin-bottom: 60px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     background-color: var(--renk-zemin);
     color: var(--renk-metin);
 }
+
+    body > .container {
+        flex: 1 0 auto;
+    }
 
 h1, h2, h3, h4, .navbar-brand {
     font-family: var(--yazi-baslik);
@@ -108,4 +114,21 @@ h1, h2, h3, h4, .navbar-brand {
         opacity: 1;
         transform: translateY(0);
     }
+}
+.kart-gorsel {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.kart-yer-tutucu {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--renk-zemin), #eadfce);
+    color: var(--renk-altin);
+    font-family: var(--yazi-baslik);
+    font-size: 2rem;
 }
