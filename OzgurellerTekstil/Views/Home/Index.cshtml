@@ -3,10 +3,13 @@
     ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center py-4">
-    <h1 class="display-5">Özgüreller Tekstil</h1>
-    <p class="lead">Eminönü'nden yazma, şal, eşarp ve tesettür giyim.</p>
-</div>
+<section class="bg-white border rounded-4 shadow-sm text-center px-3 py-5 mb-5">
+    <p class="text-uppercase small mb-2" style="letter-spacing:.2em;color:var(--renk-altin);">Eminönü</p>
+    <h1 class="display-4 mb-3">Özgüreller Tekstil</h1>
+    <p class="lead mb-4" style="color:var(--renk-metin-ikincil);">Eminönü'nden yazma, şal, eşarp ve tesettür giyim.</p>
+    <a href="#kategoriler" class="btn btn-primary btn-lg me-2">Koleksiyonlara Göz At</a>
+    <a asp-controller="Contact" asp-action="Index" class="btn btn-outline-primary btn-lg">Bize Ulaşın</a>
+</section>
 
 @if (!Model.Any())
 {
@@ -46,29 +49,6 @@ else
         }
     </div>
 }
-<style>
-    #kategoriler .card {
-        transition: transform .25s ease, box-shadow .25s ease;
-        animation: belir .6s ease backwards;
-    }
-
-        #kategoriler .card:hover {
-            transform: translateY(-8px) scale(1.03);
-            box-shadow: 0 1rem 2rem rgba(0,0,0,.2) !important;
-        }
-
-    @@keyframes belir {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-</style>
 @section Scripts {
     <script>
         const liste = document.getElementById('kategoriler');

@@ -88,3 +88,24 @@ h1, h2, h3, h4, .navbar-brand {
         animation: none !important;
     }
 }
+#kategoriler .card {
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: belir .5s ease backwards;
+}
+
+    #kategoriler .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 .75rem 1.5rem rgba(31, 27, 24, .12);
+    }
+
+@keyframes belir {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
