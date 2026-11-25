@@ -13,7 +13,15 @@ public class Category
     [StringLength(300)]
     public string? Description { get; set; }
 
+    [Url(ErrorMessage = "Geçerli bir adres yazın")]
+    [RegularExpression(@"^https?://.+", ErrorMessage = "Adres http:// veya https:// ile başlamalı")]
     public string? ImageUrl { get; set; }
+
+    [Url(ErrorMessage = "Geçerli bir adres yazın")]
+    [RegularExpression(@"^https?://.+", ErrorMessage = "Adres http:// veya https:// ile başlamalı")]
     public string? TrendyolUrl { get; set; }
+
+    [Url(ErrorMessage = "Geçerli bir adres yazın")]
+    [RegularExpression(@"^https?://.+", ErrorMessage = "Adres http:// veya https:// ile başlamalı")]
     public string? InstagramUrl { get; set; }
 }

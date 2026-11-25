@@ -10,6 +10,10 @@ builder.Services.AddAuthentication("Cookies")
     .AddCookie("Cookies", options =>
     {
         options.LoginPath = "/Account/Login";
+        options.Cookie.HttpOnly = true;                          // JavaScript çereze erişemez
+        options.Cookie.SecurePolicy = CookieSecurePolicy.Always; // çerez yalnızca https üzerinden gider
+        options.Cookie.SameSite = SameSiteMode.Lax;              // başka sitelerden gelen istekte çerez gönderilmez
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);          // oturum 8 saat sonra biter
     });
 
 var app = builder.Build();

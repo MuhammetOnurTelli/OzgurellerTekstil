@@ -1,4 +1,6 @@
 ﻿using System.Security.Claims;
+using System.Security.Cryptography;
+using System.Text;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 
@@ -26,7 +28,7 @@ public class AccountController : Controller
     {
         var adminPassword = _config["Admin:Password"];
 
-        if (string.IsNullOrEmpty(adminPassword) || password != adminPassword)
+        if (string.IsNullOrEmpty(adminPassword) || !PasswordsMatch(password, adminPassword))
         {
             ViewBag.Error = "Parola yanlış.";
             ViewBag.ReturnUrl = returnUrl;
@@ -50,5 +52,13 @@ public class AccountController : Controller
     {
         await HttpContext.SignOutAsync("Cookies");
         return RedirectToAction("Index", "Home");
+    }
+
+    // İki parolanın SHA-256 özetini alıp sabit sürede karşılaştırır.
+    private static bool PasswordsMatch(string? entered, string expected)
+    {
+        var a = SHA256.HashData(Encoding.UTF8.GetBytes(entered ?? ""));
+        var b = SHA256.HashData(Encoding.UTF8.GetBytes(expected));
+        return CryptographicOperations.FixedTimeEquals(a, b);
     }
 }
