@@ -4,37 +4,64 @@
     ViewData["Title"] = "İletişim";
 }
 
-<div class="container" style="max-width: 600px;">
-    <h1>İletişim</h1>
+<div class="py-3">
+    <h1 class="mb-4">İletişim</h1>
 
-    @if (TempData["Success"] != null)
-    {
-        <div class="alert alert-success">@TempData["Success"]</div>
-    }
+    <div class="row g-4">
+        <div class="col-12 col-md-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="card-title">Özgüreller Tekstil</h5>
+                    <p class="mb-3">
+                        <strong>Adres</strong><br />
+                        Çarkçılar Sok., No:34<br />
+                        Taya Hatun Mah., Fatih, İstanbul
+                    </p>
+                    <p class="mb-3">
+                        <strong>Telefon</strong><br />
+                        <a href="tel:+902125223145">+90 212 522 31 45</a>
+                    </p>
+                    <p class="mb-3">
+                        <strong>Çalışma Saatleri</strong><br />
+                        Pazartesi - Cumartesi: 08:00 - 17:00<br />
+                        Pazar: 08:00 - 16:00
+                    </p>
+                    <a href="https://wa.me/902125223145" target="_blank" rel="noopener" class="btn btn-success w-100">WhatsApp ile yaz</a>
+                </div>
+            </div>
+        </div>
 
-    <form asp-action="Index" method="post">
-        <div class="mb-3">
-            <label asp-for="FullName" class="form-label">Ad Soyad</label>
-            <input asp-for="FullName" class="form-control" />
-            <span asp-validation-for="FullName" class="text-danger"></span>
+        <div class="col-12 col-md-7">
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success">@TempData["Success"]</div>
+            }
+
+            <form asp-action="Index" method="post">
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label">Ad Soyad</label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">E-posta</label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Phone" class="form-label">Telefon (isteğe bağlı)</label>
+                    <input asp-for="Phone" class="form-control" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Message" class="form-label">Mesaj</label>
+                    <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-dark">Gönder</button>
+            </form>
         </div>
-        <div class="mb-3">
-            <label asp-for="Email" class="form-label">E-posta</label>
-            <input asp-for="Email" class="form-control" />
-            <span asp-validation-for="Email" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="Phone" class="form-label">Telefon (isteğe bağlı)</label>
-            <input asp-for="Phone" class="form-control" />
-            <span asp-validation-for="Phone" class="text-danger"></span>
-        </div>
-        <div class="mb-3">
-            <label asp-for="Message" class="form-label">Mesaj</label>
-            <textarea asp-for="Message" class="form-control" rows="5"></textarea>
-            <span asp-validation-for="Message" class="text-danger"></span>
-        </div>
-        <button type="submit" class="btn btn-primary">Gönder</button>
-    </form>
+    </div>
 </div>
 
 @section Scripts {

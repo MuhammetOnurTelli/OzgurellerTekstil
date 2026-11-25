@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OzgurlerTekstil.Data;
 using OzgurlerTekstil.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.EntityFrameworkCore;
 
 namespace OzgurlerTekstil.Controllers;
 
@@ -32,5 +34,13 @@ public class ContactController : Controller
 
         TempData["Success"] = "Mesajınız alındı, teşekkür ederiz.";
         return RedirectToAction(nameof(Index));
+    }
+    [Authorize]
+    public async Task<IActionResult> Messages()
+    {
+        var messages = await _context.ContactMessages
+            .OrderByDescending(m => m.CreatedAt)
+            .ToListAsync();
+        return View(messages);
     }
 }

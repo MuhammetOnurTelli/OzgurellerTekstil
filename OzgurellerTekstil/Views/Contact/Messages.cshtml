@@ -1,0 +1,40 @@
+﻿@model IEnumerable<OzgurlerTekstil.Models.ContactMessage>
+
+@{
+    ViewData["Title"] = "Gelen Mesajlar";
+}
+
+<h1 class="mb-3">Gelen Mesajlar</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Henüz mesaj yok.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Tarih</th>
+                    <th>Ad Soyad</th>
+                    <th>E-posta</th>
+                    <th>Telefon</th>
+                    <th>Mesaj</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var m in Model)
+                {
+                    <tr>
+                        <td class="text-nowrap">@m.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@m.FullName</td>
+                        <td><a href="mailto:@m.Email">@m.Email</a></td>
+                        <td>@m.Phone</td>
+                        <td>@m.Message</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
