@@ -46,3 +46,26 @@ else
         }
     </div>
 }
+<style>
+    #kategoriler .card {
+        transition: transform .25s ease, box-shadow .25s ease;
+        animation: belir .6s ease backwards;
+    }
+
+        #kategoriler .card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 1rem 2rem rgba(0,0,0,.2) !important;
+        }
+
+    @@keyframes belir {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
