@@ -1,16 +1,29 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using OzgurellerTekstil.Models;
+using OzgurlerTekstil.Data;
 using System.Diagnostics;
 
 namespace OzgurellerTekstil.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly AppDbContext _context;
+
+        public HomeController(AppDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var categories = await _context.Categories.ToListAsync();
+            return View(categories);
+        }
+        public IActionResult About()
         {
             return View();
         }
-
         public IActionResult Privacy()
         {
             return View();

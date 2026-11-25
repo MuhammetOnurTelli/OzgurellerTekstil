@@ -1,8 +1,48 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model IEnumerable<OzgurlerTekstil.Models.Category>
+@{
+    ViewData["Title"] = "Ana Sayfa";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center py-4">
+    <h1 class="display-5">Özgüreller Tekstil</h1>
+    <p class="lead">Eminönü'nden yazma, şal, eşarp ve tesettür giyim.</p>
 </div>
+
+@if (!Model.Any())
+{
+    <p class="text-center text-muted">Kategoriler yakında eklenecek.</p>
+}
+else
+{
+    <div id="kategoriler" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" class="card-img-top" alt="@item.Name" style="height:220px;object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <div class="bg-light d-flex align-items-center justify-content-center text-muted" style="height:220px;">Görsel yok</div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text">@item.Description</p>
+                    </div>
+                    <div class="card-footer bg-white border-0 d-grid gap-2">
+                        @if (!string.IsNullOrWhiteSpace(item.TrendyolUrl))
+                        {
+                            <a href="@item.TrendyolUrl" target="_blank" rel="noopener" class="btn btn-warning">Trendyol'da tüm ürünler</a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(item.InstagramUrl))
+                        {
+                            <a href="@item.InstagramUrl" target="_blank" rel="noopener" class="btn btn-outline-dark">Instagram'da yeni gelenler</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

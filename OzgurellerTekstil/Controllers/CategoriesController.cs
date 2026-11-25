@@ -3,7 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OzgurlerTekstil.Models;
 using OzgurlerTekstil.Data;
+using Microsoft.AspNetCore.Authorization;
 
+[Authorize]
 public class CategoriesController : Controller
 {
     private readonly AppDbContext _context;
