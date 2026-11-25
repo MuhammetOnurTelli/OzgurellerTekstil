@@ -2,7 +2,7 @@
 
 Eminönü'ndeki Özgüreller Tekstil için hazırlanan tanıtım ve iletişim sitesi. Ürün satışı yoktur. Her kategoride Trendyol ve Instagram bağlantıları bulunur.
 
-**Canlı site:** http://ozgurellertekstil.runasp.net
+**Canlı site:** https://ozgurellertekstil.runasp.net
 
 ## Özellikler
 - Kategorileri listeleyen ana sayfa
