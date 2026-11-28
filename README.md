@@ -13,7 +13,7 @@ Eminönü'ndeki **Özgüreller Tekstil** için hazırlanan tanıtım ve iletişi
 
 Müşteri: Özgüreller Tekstil (yazma, şal, eşarp ve tesettür giyim, Eminönü).
 
-Proje, müşteriye e-postayla önerilen kapsam üzerinden başladı. Müşteri 26.11.2026 tarihli yanıtında kapsamı uygun bulduğunu bildirdi ve Instagram ile Trendyol adreslerini paylaştı. Brief kanıtı (e-posta yazışması ekran görüntüsü): [`docs/brief-kaniti.jpg`](docs/brief-kaniti.jpg)
+Proje, müşteriye e-postayla önerilen kapsam üzerinden başladı. Müşteri 26.11.2026 tarihli yanıtında kapsamı uygun bulduğunu bildirdi ve Instagram ile Trendyol adreslerini paylaştı. Brief kanıtı (müşteriyle e-posta yazışması), kişisel veriler içerdiği için bu depoda yer almaz; Blackboard'a yüklenen teslim dosyasında bulunur.
 
 Onaylanan kapsam:
 - Ana sayfa, ürün kategorileri ve görselleri
