@@ -94,6 +94,7 @@ h1, h2, h3, h4, .navbar-brand {
         animation: none !important;
     }
 }
+
 #kategoriler .card {
     transition: transform .25s ease, box-shadow .25s ease;
     animation: belir .5s ease backwards;
@@ -115,6 +116,7 @@ h1, h2, h3, h4, .navbar-brand {
         transform: translateY(0);
     }
 }
+
 .kart-gorsel {
     width: 100%;
     aspect-ratio: 4 / 5;
@@ -132,6 +134,8 @@ h1, h2, h3, h4, .navbar-brand {
     font-family: var(--yazi-baslik);
     font-size: 2rem;
 }
+
+/* Kartlar kaydırınca belirsin */
 .belirecek {
     opacity: 0;
     transform: translateY(24px);
@@ -142,6 +146,8 @@ h1, h2, h3, h4, .navbar-brand {
         opacity: 1;
         transform: none;
     }
+
+/* Menü kaydırınca küçülsün */
 .navbar {
     transition: padding .3s ease, box-shadow .3s ease;
 }
@@ -159,6 +165,8 @@ h1, h2, h3, h4, .navbar-brand {
     .navbar.kucuk .navbar-brand {
         font-size: 1.25rem;
     }
+
+/* Ana sayfa hero */
 .hero > * {
     animation: belir .7s ease backwards;
 }
@@ -189,6 +197,8 @@ h1, h2, h3, h4, .navbar-brand {
     line-height: 1;
     color: var(--renk-vurgu);
 }
+
+/* Yukarı çık butonu */
 .yukari-cik {
     position: fixed;
     right: 1.25rem;
@@ -227,6 +237,8 @@ h1, h2, h3, h4, .navbar-brand {
     --bs-btn-active-bg: var(--renk-vurgu-koyu);
     --bs-btn-active-border-color: var(--renk-vurgu-koyu);
 }
+
+/* Hakkımızda sayfası */
 .ozellik-ikon {
     font-size: 2.2rem;
     margin-bottom: .5rem;
@@ -254,4 +266,132 @@ h1, h2, h3, h4, .navbar-brand {
     --bs-accordion-active-bg: var(--renk-zemin);
     --bs-accordion-active-color: var(--renk-vurgu);
     --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(176, 141, 87, .35);
+}
+
+/* Tema anahtarı (güneş / ay) */
+.tema-anahtar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 62px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 999px;
+    border: 1px solid var(--renk-altin);
+    background: linear-gradient(135deg, #fbefd5, #f3d9a4);
+    cursor: pointer;
+    transition: background .4s ease;
+}
+
+    .tema-anahtar:focus-visible {
+        outline: 2px solid var(--renk-altin);
+        outline-offset: 2px;
+    }
+
+    .tema-anahtar svg {
+        position: relative;
+        z-index: 2;
+        transition: color .3s ease;
+    }
+
+.anahtar-top {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+    transition: transform .35s cubic-bezier(.4, .2, .2, 1.2), background .4s ease;
+    z-index: 1;
+}
+
+.ikon-gunes {
+    color: #e08a00;
+}
+
+.ikon-ay {
+    color: #8a6a2f;
+}
+
+/* Koyu mod */
+[data-bs-theme="dark"] {
+    --renk-zemin: #16120f;
+    --renk-metin: #F1EAE0;
+    --renk-metin-ikincil: #B5ABA0;
+    --renk-vurgu: #C45A6D;
+    --renk-vurgu-koyu: #AD4558;
+    --renk-altin: #C9A66B;
+    --renk-yuzey: #221C18;
+    --bs-primary-rgb: 196, 90, 109;
+}
+
+    [data-bs-theme="dark"] .text-dark {
+        color: var(--renk-metin) !important;
+    }
+
+    [data-bs-theme="dark"] .bg-white {
+        background-color: var(--renk-yuzey) !important;
+    }
+
+    [data-bs-theme="dark"] .card,
+    [data-bs-theme="dark"] .border-top,
+    [data-bs-theme="dark"] .border-bottom {
+        border-color: #3a3029 !important;
+    }
+
+    [data-bs-theme="dark"] .navbar-toggler-icon {
+        filter: invert(1);
+    }
+
+    [data-bs-theme="dark"] .kart-yer-tutucu {
+        background: linear-gradient(135deg, #221C18, #2e2520);
+    }
+
+    [data-bs-theme="dark"] .tema-anahtar {
+        background: linear-gradient(135deg, #2a2347, #12101c);
+    }
+
+    [data-bs-theme="dark"] .anahtar-top {
+        transform: translateX(29px);
+        background: #F1EAE0;
+    }
+
+    [data-bs-theme="dark"] .ikon-gunes {
+        color: #8c84a8;
+    }
+
+    [data-bs-theme="dark"] .ikon-ay {
+        color: #3b3563;
+    }
+
+    [data-bs-theme="dark"] .btn-dark {
+        --bs-btn-color: #1b1210;
+        --bs-btn-bg: var(--renk-altin);
+        --bs-btn-border-color: var(--renk-altin);
+        --bs-btn-hover-color: #1b1210;
+        --bs-btn-hover-bg: #d9b97c;
+        --bs-btn-hover-border-color: #d9b97c;
+        --bs-btn-active-color: #1b1210;
+        --bs-btn-active-bg: #d9b97c;
+        --bs-btn-active-border-color: #d9b97c;
+        --bs-btn-disabled-color: #1b1210;
+        --bs-btn-disabled-bg: var(--renk-altin);
+        --bs-btn-disabled-border-color: var(--renk-altin);
+    }
+
+    [data-bs-theme="dark"] .btn-outline-dark {
+        --bs-btn-color: var(--renk-metin);
+        --bs-btn-border-color: var(--renk-metin-ikincil);
+        --bs-btn-hover-color: var(--renk-zemin);
+        --bs-btn-hover-bg: var(--renk-metin);
+        --bs-btn-hover-border-color: var(--renk-metin);
+        --bs-btn-active-color: var(--renk-zemin);
+        --bs-btn-active-bg: var(--renk-metin);
+        --bs-btn-active-border-color: var(--renk-metin);
+    }
+.kart-tikla {
+    cursor: pointer;
 }

@@ -26,7 +26,8 @@
                         Pazartesi - Cumartesi: 08:00 - 17:00<br />
                         Pazar: 08:00 - 16:00
                     </p>
-                    <a href="https://wa.me/902125223145" target="_blank" rel="noopener" class="btn btn-success w-100">WhatsApp ile yaz</a>
+                    <a href="https://wa.me/905417452864" target="_blank" rel="noopener" class="btn btn-success w-100">WhatsApp ile yaz: 0541 745 28 64</a>
+                    
                 </div>
             </div>
         </div>
@@ -34,10 +35,16 @@
         <div class="col-12 col-md-7">
             @if (TempData["Success"] != null)
             {
-                <div class="alert alert-success">@TempData["Success"]</div>
+                <div class="toast-container position-fixed top-0 end-0 p-3" style="margin-top:70px;">
+                    <div id="basari-toast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="5000">
+                        <div class="d-flex">
+                            <div class="toast-body">✓ @TempData["Success"]</div>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Kapat"></button>
+                        </div>
+                    </div>
+                </div>
             }
-
-            <form asp-action="Index" method="post">
+            <form asp-action="Index" method="post" id="iletisim-formu">
                 <div class="mb-3">
                     <label asp-for="FullName" class="form-label">Ad Soyad</label>
                     <input asp-for="FullName" class="form-control" />
@@ -55,10 +62,11 @@
                 </div>
                 <div class="mb-3">
                     <label asp-for="Message" class="form-label">Mesaj</label>
-                    <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                    <textarea asp-for="Message" class="form-control" rows="5" maxlength="1000"></textarea>
                     <span asp-validation-for="Message" class="text-danger"></span>
+                    <div class="text-end small" style="color:var(--renk-metin-ikincil);"><span id="mesaj-sayac">0</span> / 1000</div>
                 </div>
-                <button type="submit" class="btn btn-dark">Gönder</button>
+                <button type="submit" class="btn btn-dark" id="gonder-btn">Gönder</button>
             </form>
         </div>
     </div>
@@ -66,4 +74,31 @@
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        const alan = document.getElementById('Message');
+        const sayac = document.getElementById('mesaj-sayac');
+        if (alan && sayac) {
+            const guncelle = function () {
+                sayac.textContent = alan.value.length;
+                sayac.parentElement.classList.toggle('text-danger', alan.value.length > 900);
+            };
+            alan.addEventListener('input', guncelle);
+            guncelle();
+        }
+
+        const form = document.getElementById('iletisim-formu');
+        const btn = document.getElementById('gonder-btn');
+        if (form && btn) {
+            form.addEventListener('submit', function () {
+                if (!$(form).valid()) return;
+                btn.disabled = true;
+                btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Gönderiliyor...';
+            });
+        }
+        
+        const toastEl = document.getElementById('basari-toast');
+        if (toastEl) {
+            new bootstrap.Toast(toastEl).show();
+        }
+    </script>
 }

@@ -1,4 +1,5 @@
-﻿document.addEventListener('DOMContentLoaded', function () {
+﻿// Kategori kartları kaydırınca sırayla belirsin
+document.addEventListener('DOMContentLoaded', function () {
     if (!('IntersectionObserver' in window)) return;
 
     const gozcu = new IntersectionObserver(function (kayitlar) {
@@ -16,9 +17,13 @@
         gozcu.observe(oge);
     });
 });
+
+// Menü kaydırınca küçülsün
 window.addEventListener('scroll', function () {
     document.querySelector('.navbar')?.classList.toggle('kucuk', window.scrollY > 20);
 });
+
+// Ana sayfa sayacı
 document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.sayac-sayi').forEach(function (el) {
         const hedef = parseInt(el.dataset.hedef, 10) || 0;
@@ -33,6 +38,8 @@ document.addEventListener('DOMContentLoaded', function () {
         requestAnimationFrame(adim);
     });
 });
+
+// Yukarı çık butonu
 const yukariBtn = document.getElementById('yukari-cik');
 if (yukariBtn) {
     window.addEventListener('scroll', function () {
@@ -42,3 +49,20 @@ if (yukariBtn) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
+
+// Koyu / açık tema anahtarı
+(function () {
+    const dugme = document.getElementById('tema-dugme');
+    if (!dugme) return;
+    const kok = document.documentElement;
+    const durum = function () {
+        dugme.setAttribute('aria-checked', kok.getAttribute('data-bs-theme') === 'dark');
+    };
+    durum();
+    dugme.addEventListener('click', function () {
+        const yeni = kok.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        kok.setAttribute('data-bs-theme', yeni);
+        try { localStorage.setItem('tema', yeni); } catch (e) { }
+        durum();
+    });
+})();

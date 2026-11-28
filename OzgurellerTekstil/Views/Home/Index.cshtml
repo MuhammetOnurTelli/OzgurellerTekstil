@@ -34,7 +34,7 @@ else
         @foreach (var item in Model)
         {
             <div class="col">
-                <div class="card h-100 shadow-sm">
+                <div class="card h-100 shadow-sm kart-tikla" role="button" tabindex="0" data-ad="@item.Name" data-aciklama="@item.Description" data-gorsel="@item.ImageUrl" data-trendyol="@item.TrendyolUrl" data-instagram="@item.InstagramUrl">
                     @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
                     {
                         <img src="@item.ImageUrl" class="card-img-top kart-gorsel" alt="@item.Name" loading="lazy" />
@@ -62,6 +62,31 @@ else
         }
     </div>
 }
+<div class="modal fade" id="kategoriModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="modal-baslik"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <img id="modal-gorsel" class="img-fluid rounded kart-gorsel d-none" alt="" />
+                        <div id="modal-yertutucu" class="kart-yer-tutucu rounded">Özgüreller</div>
+                    </div>
+                    <div class="col-md-7 d-flex flex-column">
+                        <p id="modal-aciklama" class="flex-grow-1"></p>
+                        <div class="d-grid gap-2">
+                            <a id="modal-trendyol" href="#" target="_blank" rel="noopener" class="btn btn-warning d-none">Trendyol'da tüm ürünler</a>
+                            <a id="modal-instagram" href="#" target="_blank" rel="noopener" class="btn btn-outline-dark d-none">Instagram'da yeni gelenler</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 @section Scripts {
     <script>
@@ -74,6 +99,42 @@ else
                     const ad = (kart.querySelector('.card-title')?.textContent ?? '').toLocaleLowerCase('tr');
                     kart.classList.toggle('d-none', !ad.includes(aranan));
                 });
+            });
+        }
+        
+        const modalEl = document.getElementById('kategoriModal');
+        if (modalEl && liste) {
+            const modal = new bootstrap.Modal(modalEl);
+            const ac = function (kart) {
+                document.getElementById('modal-baslik').textContent = kart.dataset.ad;
+                document.getElementById('modal-aciklama').textContent = kart.dataset.aciklama || '';
+                const gorsel = document.getElementById('modal-gorsel');
+                const yer = document.getElementById('modal-yertutucu');
+                if (kart.dataset.gorsel) {
+                    gorsel.src = kart.dataset.gorsel;
+                    gorsel.alt = kart.dataset.ad;
+                    gorsel.classList.remove('d-none');
+                    yer.classList.add('d-none');
+                } else {
+                    gorsel.classList.add('d-none');
+                    yer.classList.remove('d-none');
+                }
+                [['modal-trendyol', 'trendyol'], ['modal-instagram', 'instagram']].forEach(function (p) {
+                    const a = document.getElementById(p[0]);
+                    const url = kart.dataset[p[1]];
+                    if (url) { a.href = url; a.classList.remove('d-none'); }
+                    else { a.classList.add('d-none'); }
+                });
+                modal.show();
+            };
+            liste.addEventListener('click', function (e) {
+                if (e.target.closest('a')) return;
+                const kart = e.target.closest('.kart-tikla');
+                if (kart) ac(kart);
+            });
+            liste.addEventListener('keydown', function (e) {
+                const kart = e.target.closest('.kart-tikla');
+                if (e.key === 'Enter' && kart && e.target === kart) ac(kart);
             });
         }
     </script>
