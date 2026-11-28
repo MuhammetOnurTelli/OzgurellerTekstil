@@ -3,7 +3,7 @@
     ViewData["Title"] = "Ana Sayfa";
 }
 
-<section class="hero bg-white border rounded-4 shadow-sm text-center px-3 py-5 mb-5">
+<section class="hero hero-hareketli bg-white border rounded-4 shadow-sm text-center px-3 py-5 mb-5">
     <p class="text-uppercase small mb-2" style="letter-spacing:.2em;color:var(--renk-altin);">Eminönü</p>
     <h1 class="display-4 mb-3">Özgüreller Tekstil</h1>
     <p class="lead mb-4" style="color:var(--renk-metin-ikincil);">Eminönü'nden yazma, şal, eşarp ve tesettür giyim.</p>
@@ -24,11 +24,20 @@
 }
 else
 {
-    <div class="row justify-content-center mb-4">
+    <div class="row justify-content-center g-2 mb-2">
         <div class="col-12 col-sm-8 col-md-5">
             <input type="search" id="kategori-ara" class="form-control" placeholder="Kategori ara..." aria-label="Kategori ara" />
         </div>
+        <div class="col-12 col-sm-4 col-md-3">
+            <select id="kategori-sirala" class="form-select" aria-label="Sırala">
+                <option value="varsayilan">Varsayılan sıra</option>
+                <option value="az">A &rarr; Z</option>
+                <option value="za">Z &rarr; A</option>
+            </select>
+        </div>
     </div>
+    <p id="sonuc-bilgi" class="text-center small text-muted mb-4" aria-live="polite"></p>
+    <p id="sonuc-yok" class="text-center d-none">Aramanıza uygun kategori bulunamadı.</p>
 
     <div id="kategoriler" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
         @foreach (var item in Model)
@@ -93,13 +102,35 @@ else
         const liste = document.getElementById('kategoriler');
         const kutu = document.getElementById('kategori-ara');
         if (liste && kutu) {
-            kutu.addEventListener('input', function () {
+            const sirala = document.getElementById('kategori-sirala');
+            const bilgi = document.getElementById('sonuc-bilgi');
+            const yok = document.getElementById('sonuc-yok');
+            const kartlar = Array.from(liste.querySelectorAll(':scope > .col'));
+            kartlar.forEach(function (k, i) { k.dataset.sira = i; }); // ilk sırayı hatırla
+            const adi = function (k) { return (k.querySelector('.card-title')?.textContent ?? '').trim(); };
+
+            // Önce seçilen sıraya diz, sonra aranan metne uymayanları gizle
+            function guncelle() {
                 const aranan = kutu.value.toLocaleLowerCase('tr').trim();
-                liste.querySelectorAll(':scope > .col').forEach(function (kart) {
-                    const ad = (kart.querySelector('.card-title')?.textContent ?? '').toLocaleLowerCase('tr');
-                    kart.classList.toggle('d-none', !ad.includes(aranan));
+                const yon = sirala.value;
+                const sirali = kartlar.slice().sort(function (a, b) {
+                    if (yon === 'az') return adi(a).localeCompare(adi(b), 'tr');
+                    if (yon === 'za') return adi(b).localeCompare(adi(a), 'tr');
+                    return a.dataset.sira - b.dataset.sira;
                 });
-            });
+                let gorunen = 0;
+                sirali.forEach(function (k) {
+                    liste.appendChild(k);
+                    const uygun = adi(k).toLocaleLowerCase('tr').includes(aranan);
+                    k.classList.toggle('d-none', !uygun);
+                    if (uygun) gorunen++;
+                });
+                bilgi.textContent = gorunen + ' kategori gösteriliyor';
+                yok.classList.toggle('d-none', gorunen !== 0);
+            }
+            kutu.addEventListener('input', guncelle);
+            sirala.addEventListener('change', guncelle);
+            guncelle();
         }
         
         const modalEl = document.getElementById('kategoriModal');

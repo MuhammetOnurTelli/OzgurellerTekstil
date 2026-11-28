@@ -395,3 +395,74 @@ h1, h2, h3, h4, .navbar-brand {
 .kart-tikla {
     cursor: pointer;
 }
+
+
+/* ===== Görsel cila ===== */
+
+/* Sayfa açılışında hafif belirme (yalnızca opacity: modal vb. konumlandırmayı bozmaz) */
+main { animation: solun .5s ease backwards; }
+@keyframes solun { from { opacity: 0; } to { opacity: 1; } }
+
+/* Hero: yavaş akan gradyan ve ince kumaş dokusu (fotoğraf gerekmez) */
+.hero-hareketli {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #fbf3e6, #f3e2dc, #f6ecd6, #fbf3e6) !important;
+    background-size: 300% 300%;
+    animation: hero-akis 14s ease infinite;
+}
+.hero-hareketli::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        repeating-linear-gradient(45deg, rgba(176, 141, 87, .08) 0 2px, transparent 2px 14px),
+        repeating-linear-gradient(-45deg, rgba(122, 46, 58, .05) 0 2px, transparent 2px 14px);
+}
+.hero-hareketli > * { position: relative; }
+[data-bs-theme="dark"] .hero-hareketli {
+    background: linear-gradient(120deg, #2a1f22, #33242a, #2b2620, #2a1f22) !important;
+    background-size: 300% 300%;
+}
+@keyframes hero-akis {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Kart görseli: üzerine gelince büyür, imleçle hafif eğilir (eğim değerlerini site.js verir) */
+.kart-tikla { overflow: hidden; }
+.kart-tikla .kart-gorsel,
+.kart-tikla .kart-yer-tutucu {
+    transition: transform .2s ease-out;
+    transform: perspective(700px) rotateX(var(--egim-x, 0deg)) rotateY(var(--egim-y, 0deg)) scale(var(--buyut, 1));
+}
+.kart-tikla:hover { --buyut: 1.04; }
+
+/* Görsel yüklenirken parıltılı yer tutucu */
+.kart-gorsel.yukleniyor {
+    background: linear-gradient(90deg, #eadfce 25%, #f6efe4 50%, #eadfce 75%);
+    background-size: 200% 100%;
+    animation: parilti 1.2s linear infinite;
+}
+[data-bs-theme="dark"] .kart-gorsel.yukleniyor {
+    background: linear-gradient(90deg, #2a2522 25%, #3a332e 50%, #2a2522 75%);
+    background-size: 200% 100%;
+}
+@keyframes parilti { to { background-position: -200% 0; } }
+
+/* Modaldaki görsel büyütme (lightbox) */
+#modal-gorsel { cursor: zoom-in; }
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(20, 15, 12, .88);
+    cursor: zoom-out;
+    animation: solun .2s ease;
+}
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }

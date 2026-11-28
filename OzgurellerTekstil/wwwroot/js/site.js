@@ -66,3 +66,72 @@ if (yukariBtn) {
         durum();
     });
 })();
+
+// ===== Görsel cila =====
+
+// Kart görseli imleci takip ederek hafif eğilsin (yalnızca fareli cihazlarda)
+document.addEventListener('DOMContentLoaded', function () {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    document.querySelectorAll('.kart-tikla').forEach(function (kart) {
+        kart.addEventListener('pointermove', function (e) {
+            const k = kart.getBoundingClientRect();
+            const x = (e.clientX - k.left) / k.width - 0.5;   // -0.5 ile 0.5 arası
+            const y = (e.clientY - k.top) / k.height - 0.5;
+            kart.style.setProperty('--egim-x', (-y * 6).toFixed(2) + 'deg');
+            kart.style.setProperty('--egim-y', (x * 6).toFixed(2) + 'deg');
+        });
+        kart.addEventListener('pointerleave', function () {
+            kart.style.removeProperty('--egim-x');
+            kart.style.removeProperty('--egim-y');
+        });
+    });
+});
+
+// Görseller yüklenene kadar parıltılı yer tutucu göster
+document.querySelectorAll('img.kart-gorsel').forEach(function (img) {
+    if (img.complete) return;
+    img.classList.add('yukleniyor');
+    const bitti = function () { img.classList.remove('yukleniyor'); };
+    img.addEventListener('load', bitti);
+    img.addEventListener('error', bitti);
+});
+
+// Modaldaki görsele tıklayınca büyüt, tıklayınca ya da Esc ile kapat
+(function () {
+    const kucuk = document.getElementById('modal-gorsel');
+    if (!kucuk) return;
+    kucuk.addEventListener('click', function () {
+        if (!kucuk.src) return;
+        const katman = document.createElement('div');
+        katman.className = 'lightbox';
+        katman.innerHTML = '<img alt="">';
+        katman.firstChild.src = kucuk.src;
+        katman.firstChild.alt = kucuk.alt;
+        const kapat = function () {
+            katman.remove();
+            document.removeEventListener('keydown', esc);
+        };
+        const esc = function (e) { if (e.key === 'Escape') kapat(); };
+        katman.addEventListener('click', kapat);
+        document.addEventListener('keydown', esc);
+        document.body.appendChild(katman);
+    });
+})();
+
+// Hakkımızda sayfası: bölümler kaydırınca belirsin
+document.addEventListener('DOMContentLoaded', function () {
+    if (!('IntersectionObserver' in window)) return;
+    const gozcu = new IntersectionObserver(function (kayitlar) {
+        kayitlar.forEach(function (k) {
+            if (k.isIntersecting) {
+                k.target.classList.add('gorundu');
+                gozcu.unobserve(k.target);
+            }
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.ozellikler > .col, #sss').forEach(function (oge, i) {
+        oge.classList.add('belirecek');
+        oge.style.transitionDelay = (i % 3) * 120 + 'ms';
+        gozcu.observe(oge);
+    });
+});
