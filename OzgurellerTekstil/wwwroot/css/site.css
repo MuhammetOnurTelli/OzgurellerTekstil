@@ -132,3 +132,126 @@ h1, h2, h3, h4, .navbar-brand {
     font-family: var(--yazi-baslik);
     font-size: 2rem;
 }
+.belirecek {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+    .belirecek.gorundu {
+        opacity: 1;
+        transform: none;
+    }
+.navbar {
+    transition: padding .3s ease, box-shadow .3s ease;
+}
+
+.navbar-brand {
+    transition: font-size .3s ease;
+}
+
+.navbar.kucuk {
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+    box-shadow: 0 4px 16px rgba(31, 27, 24, .12);
+}
+
+    .navbar.kucuk .navbar-brand {
+        font-size: 1.25rem;
+    }
+.hero > * {
+    animation: belir .7s ease backwards;
+}
+
+.hero > :nth-child(2) {
+    animation-delay: .12s;
+}
+
+.hero > :nth-child(3) {
+    animation-delay: .24s;
+}
+
+.hero > :nth-child(4) {
+    animation-delay: .36s;
+}
+
+.hero > :nth-child(5) {
+    animation-delay: .48s;
+}
+
+.hero > :nth-child(6) {
+    animation-delay: .6s;
+}
+
+.sayac-sayi {
+    font-family: var(--yazi-baslik);
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--renk-vurgu);
+}
+.yukari-cik {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--renk-altin);
+    background: var(--renk-vurgu);
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(31, 27, 24, .2);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s ease, background-color .2s ease;
+    z-index: 1030;
+}
+
+    .yukari-cik.gorunur {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .yukari-cik:hover {
+        background: var(--renk-vurgu-koyu);
+    }
+
+.btn-outline-primary {
+    --bs-btn-color: var(--renk-vurgu);
+    --bs-btn-border-color: var(--renk-vurgu);
+    --bs-btn-hover-bg: var(--renk-vurgu);
+    --bs-btn-hover-border-color: var(--renk-vurgu);
+    --bs-btn-active-bg: var(--renk-vurgu-koyu);
+    --bs-btn-active-border-color: var(--renk-vurgu-koyu);
+}
+.ozellik-ikon {
+    font-size: 2.2rem;
+    margin-bottom: .5rem;
+}
+
+.ozellikler .card {
+    transition: transform .25s ease, box-shadow .25s ease;
+    animation: belir .6s ease backwards;
+}
+
+.ozellikler .col:nth-child(2) .card {
+    animation-delay: .12s;
+}
+
+.ozellikler .col:nth-child(3) .card {
+    animation-delay: .24s;
+}
+
+.ozellikler .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .75rem 1.5rem rgba(31, 27, 24, .12);
+}
+
+.accordion {
+    --bs-accordion-active-bg: var(--renk-zemin);
+    --bs-accordion-active-color: var(--renk-vurgu);
+    --bs-accordion-btn-focus-box-shadow: 0 0 0 .2rem rgba(176, 141, 87, .35);
+}

@@ -3,12 +3,19 @@
     ViewData["Title"] = "Ana Sayfa";
 }
 
-<section class="bg-white border rounded-4 shadow-sm text-center px-3 py-5 mb-5">
+<section class="hero bg-white border rounded-4 shadow-sm text-center px-3 py-5 mb-5">
     <p class="text-uppercase small mb-2" style="letter-spacing:.2em;color:var(--renk-altin);">Eminönü</p>
     <h1 class="display-4 mb-3">Özgüreller Tekstil</h1>
     <p class="lead mb-4" style="color:var(--renk-metin-ikincil);">Eminönü'nden yazma, şal, eşarp ve tesettür giyim.</p>
     <a href="#kategoriler" class="btn btn-primary btn-lg me-2">Koleksiyonlara Göz At</a>
     <a asp-controller="Contact" asp-action="Index" class="btn btn-outline-primary btn-lg">Bize Ulaşın</a>
+    @if (Model.Any())
+    {
+        <div class="mt-4 pt-4 border-top">
+            <div class="sayac-sayi" data-hedef="@Model.Count()">0</div>
+            <div class="small text-uppercase" style="letter-spacing:.15em;color:var(--renk-metin-ikincil);">Koleksiyon Kategorisi</div>
+        </div>
+    }
 </section>
 
 @if (!Model.Any())

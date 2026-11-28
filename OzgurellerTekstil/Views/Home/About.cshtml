@@ -2,14 +2,66 @@
     ViewData["Title"] = "Hakkımızda";
 }
 
-<div class="py-4">
-    <h1 class="mb-3">Hakkımızda</h1>
-    <p class="lead">
-        Özgüreller Tekstil, İstanbul Eminönü'nde yazma, başörtü, şal ve eşarp satan bir tekstil firmasıdır.
+<section class="text-center py-4 mb-4">
+    <p class="text-uppercase small mb-2" style="letter-spacing:.2em;color:var(--renk-altin);">Hakkımızda</p>
+    <h1 class="display-5 mb-3">Eminönü'nden Özgüreller Tekstil</h1>
+    <p class="lead mx-auto" style="max-width:640px;color:var(--renk-metin-ikincil);">
+        İstanbul Eminönü'nde yazma, başörtü, şal ve eşarp satan bir tekstil firmasıyız.
     </p>
-    <p>
-        Ürünlerimizin tamamına Trendyol mağazamızdan ulaşabilir, yeni gelenleri Instagram sayfamızdan takip edebilirsiniz.
-        Sorularınız ve teklif talepleriniz için İletişim sayfamızdaki formu kullanabilirsiniz.
-    </p>
-    <a asp-controller="Contact" asp-action="Index" class="btn btn-dark">İletişime geç</a>
+</section>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-5 ozellikler">
+    <div class="col">
+        <div class="card h-100 text-center p-4">
+            <div class="ozellik-ikon">🧣</div>
+            <h5>Ürünlerimiz</h5>
+            <p class="mb-0">Yazma, başörtü, şal, eşarp ve tesettür giyim.</p>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 text-center p-4">
+            <div class="ozellik-ikon">📍</div>
+            <h5>Eminönü</h5>
+            <p class="mb-0">İstanbul'un tarihi ticaret merkezi Eminönü'ndeyiz.</p>
+        </div>
+    </div>
+    <div class="col">
+        <div class="card h-100 text-center p-4">
+            <div class="ozellik-ikon">🛍️</div>
+            <h5>Trendyol ve Instagram</h5>
+            <p class="mb-0">Tüm ürünlere Trendyol'dan ulaşın, yeni gelenleri Instagram'dan takip edin.</p>
+        </div>
+    </div>
+</div>
+
+<h2 class="text-center mb-4">Sıkça Sorulanlar</h2>
+<div class="accordion mx-auto mb-5" id="sss" style="max-width:720px;">
+    <div class="accordion-item">
+        <h3 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#s1">Siteden sipariş verebilir miyim?</button>
+        </h3>
+        <div id="s1" class="accordion-collapse collapse show" data-bs-parent="#sss">
+            <div class="accordion-body">Bu site tanıtım ve iletişim sitesidir, burada satış yapılmaz. Ürünlerin tamamına Trendyol mağazamızdan ulaşabilirsiniz.</div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s2">Yeni ürünleri nereden takip ederim?</button>
+        </h3>
+        <div id="s2" class="accordion-collapse collapse" data-bs-parent="#sss">
+            <div class="accordion-body">Instagram sayfamızdan. Ana sayfadaki kategori kartlarında bağlantıları bulabilirsiniz.</div>
+        </div>
+    </div>
+    <div class="accordion-item">
+        <h3 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#s3">Soru veya teklif için nasıl ulaşırım?</button>
+        </h3>
+        <div id="s3" class="accordion-collapse collapse" data-bs-parent="#sss">
+            <div class="accordion-body">İletişim sayfasındaki formu doldurun, mesajınız doğrudan bize ulaşır.</div>
+        </div>
+    </div>
+</div>
+
+<div class="text-center mb-4">
+    <a asp-controller="Contact" asp-action="Index" class="btn btn-primary btn-lg">İletişime Geç</a>
 </div>
