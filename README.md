@@ -13,7 +13,7 @@ Eminönü'ndeki **Özgüreller Tekstil** için hazırlanan tanıtım ve iletişi
 
 Müşteri: Özgüreller Tekstil (yazma, şal, eşarp ve tesettür giyim, Eminönü).
 
-Proje, müşteriye e-postayla önerilen kapsam üzerinden başladı. Müşteri 26.11.2026 tarihli yanıtında kapsamı uygun bulduğunu bildirdi ve Instagram ile Trendyol adreslerini paylaştı. Brief kanıtı (müşteriyle e-posta yazışması), kişisel veriler içerdiği için bu depoda yer almaz; Blackboard'a yüklenen teslim dosyasında bulunur.
+Proje, müşteriye e-postayla önerilen kapsam üzerinden başladı. Müşteri 26.11.2026 tarihli yanıtında kapsamı uygun bulduğunu bildirdi ve Instagram ile Trendyol adreslerini paylaştı. Brief kanıtı (müşteriyle e-posta yazışması), kişisel veriler içerdiği için bu depoda yer almaz; Blackboard'a yüklenen teslim dosyasında `Brief/musteri-brief-kaniti.png` olarak bulunur.
 
 Onaylanan kapsam:
 - Ana sayfa, ürün kategorileri ve görselleri
@@ -26,7 +26,8 @@ Onaylanan kapsam:
 - Kategorileri kartlar halinde listeleyen ana sayfa, kategori arama ve detay penceresi
 - Hakkımızda sayfası ve sıkça sorulan sorular
 - İletişim sayfası: adres, telefon, WhatsApp bağlantısı ve doğrulamalı iletişim formu (mesajlar veritabanına kaydedilir)
-- Parola korumalı yönetici paneli: kategori ekleme, listeleme, düzenleme ve silme (CRUD), gelen mesajları görme
+- Parola korumalı yönetici paneli: kategori ekleme, listeleme, düzenleme ve silme (CRUD), kategori görselini bilgisayardan yükleme, gelen mesajları görme
+- Sayfa altında Trendyol, Instagram ve yönetici giriş bağlantıları (adresler `appsettings.json` içindeki `Sosyal` bölümünden değiştirilir)
 - Koyu/açık tema, mobil uyumlu (responsive) arayüz
 
 ## Teknolojiler
@@ -50,23 +51,25 @@ Gereksinimler: [.NET 10 SDK](https://dotnet.microsoft.com/download) ve SQL Serve
    ```bash
    dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=...;Database=...;..."
    ```
-4. Veritabanını migration dosyalarından oluşturun:
-   ```bash
-   dotnet tool restore
-   dotnet ef database update
-   ```
-5. Uygulamayı başlatın:
+4. Uygulamayı başlatın:
    ```bash
    dotnet run --launch-profile https
    ```
-   Adres: https://localhost:7070
+   Adres: https://localhost:7070. Veritabanı ve tablolar ilk açılışta migration dosyalarından otomatik oluşturulur.
+5. (İsteğe bağlı) Örnek kategorileri ve test mesajını yüklemek için `Veritabani/ornek-veri.sql` dosyasını çalıştırın (SSMS ya da `sqlcmd` ile). Kategorileri yönetici panelinden elle de ekleyebilirsiniz.
 
-Yönetici girişi: `/Account/Login` adresinde, 2. adımda tanımlanan parola ile yapılır. Giriş yapınca kategori yönetimi ve gelen mesajlar menüde görünür.
+Veritabanını elle kurmak isterseniz `Veritabani/schema.sql` dosyası aynı şemayı oluşturur. Migration komutuyla kurmak için: `dotnet tool restore` ve `dotnet ef database update`.
+
+Yönetici girişi: `/Account/Login` adresinde, 2. adımda tanımlanan parola ile yapılır. Giriş yapınca kategori yönetimi ve gelen mesajlar menüde görünür. Sayfanın altındaki "Yönetici Girişi" bağlantısı da aynı sayfaya gider.
 
 ## Veritabanı
 
 Şema, `OzgurellerTekstil/Migrations` klasöründeki Entity Framework migration dosyalarıyla oluşturulur. Tablolar: `Categories` (kategoriler) ve `ContactMessages` (iletişim mesajları).
 
+- `Veritabani/schema.sql`: SQL Server şeması
+- `Veritabani/ornek-veri.sql`: örnek kategoriler (yazma, eşarp, şal) ve test mesajı
+- Kategori görselleri `OzgurellerTekstil/wwwroot/uploads` klasöründedir; yönetici panelinden yüklenen görseller de buraya kaydedilir.
+
 ## Gizli bilgiler
 
-Veritabanı bağlantısı (canlı ortam) ve yönetici parolası bu depoda yoktur. Canlıda `appsettings.Production.json` ya da ortam değişkenleri, yerelde kullanıcı gizli anahtarları (user secrets) ile verilir.
+Veritabanı bağlantısı (canlı ortam) ve yönetici parolası bu depoda yoktur. Canlıda `appsettings.Production.json` ya da ortam değişkenleri, yerelde kullanıcı gizli anahtarları (user secrets) ile verilir. Örnek yapı için `OzgurellerTekstil/appsettings.Production.example.json` dosyasına bakın (içinde gerçek bilgi yoktur).

@@ -362,3 +362,6 @@ MigrationBackup/
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
 appsettings.Production.json
+
+# Müşteri brief kanıtı yalnızca teslim zip'inde bulunur, GitHub'a gitmez
+/Brief/
